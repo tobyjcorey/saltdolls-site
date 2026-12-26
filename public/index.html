@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salt Dolls — A year of renewal</title>
+<meta name="description" content="Twelve little salt artifacts. Twelve moments of renewal. One more to give away. A gift-only collection inspired by Sri Ramakrishna's salt doll parable.">
+<link rel="canonical" href="https://saltdolls.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saltdolls.com/">
+<meta property="og:title" content="Salt Dolls — A year of renewal">
+<meta property="og:description" content="Twelve little salt artifacts. Twelve moments of renewal. One more to give away.">
+<meta property="og:image" content="https://saltdolls.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salt Dolls — A year of renewal">
+<meta name="twitter:description" content="Twelve little salt artifacts. Twelve moments of renewal. One more to give away.">
+<meta name="twitter:image" content="https://saltdolls.com/og.jpg">
+<meta name="theme-color" content="#22211F">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Jost:wght@700&family=Playfair+Display:ital,wght@1,400&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Salt Dolls",
+  "description": "Twelve little salt artifacts. Twelve moments of renewal. One more to give away. A gift-only collection of crystalline salt tokens, each carrying a distinct human glyph.",
+  "brand": { "@type": "Brand", "name": "Salt Dolls" },
+  "url": "https://saltdolls.com/",
+  "image": "https://saltdolls.com/og.jpg"
+}
+</script>
+
+<style>
+/* ============================================================
+   Salt Dolls — design system lifted verbatim from the brochure
+   Type:  Jost 700 (display) · DM Sans 400/700 (text) · Playfair Display italic (lyric)
+   ============================================================ */
+:root{
+  --ink:#22211F;        /* near-black ground and ink */
+  --bone:#FBF8F0;       /* headline on dark */
+  --cream:#F2EEE5;      /* light ground, body on dark */
+  --warm:#A7A093;       /* muted on dark */
+  --stone:#59554C;      /* muted on light */
+  --orange:#F28C37;     /* accent */
+  --burnt:#A84E18;      /* numerals on light */
+  --salt:#E5D7C3;       /* the token itself */
+
+  --display:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --text:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --lyric:"Playfair Display",Georgia,"Times New Roman",serif;
+
+  --gut:clamp(22px,5.2vw,64px);
+  --max:1120px;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--text);
+  font-size:17px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+
+.wrap{
+  max-width:var(--max);
+  margin-inline:auto;
+  padding-left:max(var(--gut),env(safe-area-inset-left,0px));
+  padding-right:max(var(--gut),env(safe-area-inset-right,0px));
+}
+
+/* ---- grounds ---- */
+.dark{background:var(--ink);color:var(--cream)}
+.light{background:var(--cream);color:var(--ink)}
+.amber{background:var(--orange);color:var(--ink)}
+
+/* ---- type scale, tracking matched to the brochure ---- */
+.logo{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(27px,4.6vw,34px);
+  letter-spacing:-.018em;line-height:1;margin:0;
+}
+.logo .dot{color:var(--orange)}
+.dark .logo{color:var(--bone)}
+.light .logo{color:var(--ink)}
+.amber .logo{color:var(--ink)}
+.amber .logo .dot{color:var(--bone)}
+
+.eyebrow{
+  font-family:var(--text);font-weight:700;
+  font-size:clamp(10px,1.5vw,10.5px);
+  letter-spacing:.13em;text-transform:uppercase;
+  margin:0 0 clamp(14px,2.4vw,22px);
+}
+.dark .eyebrow{color:var(--warm)}
+.light .eyebrow{color:var(--stone)}
+.amber .eyebrow{color:var(--ink)}
+.eyebrow--accent{color:var(--orange)!important}
+
+h2,h3{margin:0}
+.display{
+  font-family:var(--display);font-weight:700;
+  letter-spacing:-.025em;line-height:1.03;
+  text-wrap:balance;margin:0;
+}
+.d-xl{font-size:clamp(42px,9.2vw,64px)}
+.d-lg{font-size:clamp(36px,7.4vw,49px)}
+.d-md{font-size:clamp(33px,6.6vw,43px)}
+.d-sm{font-size:clamp(24px,3.6vw,28px)}
+.dark .display{color:var(--bone)}
+.light .display{color:var(--ink)}
+.amber .display{color:var(--ink)}
+
+.lyric{
+  font-family:var(--lyric);font-style:italic;font-weight:400;
+  line-height:1.22;margin:0;letter-spacing:-.005em;
+}
+
+.lede{font-size:clamp(17px,2.3vw,19px);line-height:1.5;margin:0}
+.body p{margin:0 0 1.15em}
+.body p:last-child{margin-bottom:0}
+.dark .body,.dark .lede{color:var(--cream)}
+.light .body,.light .lede{color:var(--stone)}
+.note{font-size:clamp(12px,1.6vw,13px);line-height:1.5;margin:0}
+.dark .note{color:var(--warm)}
+.light .note{color:var(--stone)}
+.amber .note{color:var(--ink)}
+
+.rule{border:0;border-top:1px solid;margin:clamp(26px,4.4vw,40px) 0}
+.dark .rule{border-color:rgba(251,248,240,.22)}
+.light .rule{border-color:rgba(34,33,31,.18)}
+.amber .rule{border-color:rgba(34,33,31,.4)}
+
+/* ---- full-bleed photographic bands ---- */
+.band{width:100%;overflow:hidden}
+.band img{width:100%;object-fit:cover}
+.band--hero img{aspect-ratio:1448/1086}
+/* the brochure crops these two; both are anchored to the top of the frame,
+   the first to the single row of tokens, the second to the open booklet */
+.band--tokens img{aspect-ratio:1448/369;object-position:center top}
+.band--booklet img{aspect-ratio:1448/738;object-position:center top}
+/* the ground owns the spacing around a band, so no child margin can
+   escape the coloured wrapper and show the body underneath */
+.band-wrap{padding-block:clamp(34px,5vw,48px)}
+.band-wrap--hero{padding-block:clamp(26px,4vw,38px) 0}
+
+/* ---- section rhythm ---- */
+section{padding-block:clamp(56px,9vw,96px)}
+.pad-top-0{padding-top:0}
+.pad-bot-0{padding-bottom:0}
+.stack>*+*{margin-top:clamp(20px,3.2vw,30px)}
+
+/* ---- split: copy beside a tall photograph ---- */
+.split{display:grid;gap:clamp(32px,5vw,56px);align-items:center}
+@media (min-width:860px){
+  .split{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,72px)}
+  .split--wide-img{grid-template-columns:.92fr 1.08fr}
+  .split>*{min-width:0}
+}
+.split img{width:100%;border-radius:2px}
+
+/* ---- inside the box: three columns ---- */
+.cols{display:grid;gap:clamp(26px,3.6vw,34px)}
+@media (min-width:720px){.cols{grid-template-columns:repeat(3,1fr)}.cols>*{min-width:0}}
+.cols h3{font-family:var(--text);font-weight:700;font-size:clamp(17px,2.2vw,18px);letter-spacing:-.012em;margin:0 0 .45em;color:var(--ink)}
+.cols p{margin:0;color:var(--stone);font-size:clamp(14px,1.9vw,15px);line-height:1.5}
+
+/* ---- the three ritual steps ---- */
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(14px,2.2vw,20px)}
+.steps li+li{margin-top:clamp(26px,3.8vw,34px)}
+.steps .n{font-weight:700;font-size:clamp(12px,1.7vw,13px);color:var(--burnt);letter-spacing:.04em;padding-top:.32em;font-variant-numeric:tabular-nums}
+.steps h3{font-family:var(--text);font-weight:700;font-size:clamp(17px,2.3vw,19px);letter-spacing:-.012em;color:var(--ink);margin:0}
+.steps p{grid-column:2;margin:.3em 0 0;color:var(--stone);font-size:clamp(14px,1.9vw,15px)}
+
+/* ---- the size specification, rebuilt to true 30:6 proportion ---- */
+.spec{display:grid;gap:clamp(30px,4.6vw,46px);align-items:center}
+@media (min-width:760px){.spec{grid-template-columns:auto auto 1fr}.spec>*{min-width:0}}
+.spec-fig{width:max-content}
+.spec-token{width:clamp(96px,15vw,122px)}
+.spec-edge{display:flex;align-items:center;gap:14px}
+.spec-edge svg{width:clamp(104px,16vw,130px);height:auto;flex:none}
+.spec-cap{font-weight:700;font-size:clamp(14px,1.9vw,15px);color:var(--cream);white-space:nowrap}
+.spec-dim{display:block;text-align:center;font-weight:700;font-size:clamp(14px,1.9vw,15px);color:var(--cream);margin-top:10px}
+
+/* ---- the closing signup, in the CTA bar of the final page ---- */
+.signup{margin:0}
+.signup-row{display:flex;flex-wrap:wrap;gap:10px}
+.signup input[type=email]{
+  flex:1 1 15rem;min-width:0;
+  font-family:var(--text);font-size:16px;color:var(--ink);
+  background:var(--bone);border:1px solid rgba(34,33,31,.26);border-radius:2px;
+  padding:16px 18px;
+}
+.signup input[type=email]::placeholder{color:var(--stone)}
+.signup input[type=email]:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-color:var(--ink)}
+.signup button{
+  flex:0 0 auto;cursor:pointer;
+  font-family:var(--text);font-weight:700;font-size:clamp(16px,2.2vw,18px);
+  color:var(--bone);background:var(--ink);
+  border:1px solid var(--ink);border-radius:2px;
+  padding:16px clamp(22px,4vw,38px);
+  transition:opacity .18s ease;
+}
+.signup button:hover{opacity:.86}
+.signup button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.signup button[disabled]{opacity:.55;cursor:default}
+.signup-msg{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
+.signup-msg:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.sitefoot{padding-block:clamp(30px,4.6vw,38px) clamp(40px,6vw,56px)}
+.wordmark{font-weight:700;font-size:clamp(18px,2.6vw,19px);letter-spacing:-.012em;color:var(--ink);margin:0 0 14px}
+
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 · Some things can only be given. ============ -->
+<section class="dark pad-bot-0" style="padding-top:clamp(30px,4.6vw,44px)">
+  <header class="wrap" style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <p class="logo">salt dolls<span class="dot">.</span></p>
+    <p class="eyebrow" style="margin:0">A year of renewal</p>
+  </header>
+</section>
+
+<div class="dark band-wrap band-wrap--hero">
+  <div class="band band--hero">
+    <picture>
+      <source type="image/webp" srcset="/img/hero-box-640.webp 640w, /img/hero-box-900.webp 900w, /img/hero-box-1280.webp 1280w" sizes="100vw">
+      <img src="/img/hero-box-1280.jpg" width="1448" height="1086" alt="An open box of twelve pressed salt tokens beside the illustrated booklet and The Thirteenth in its orange gift sleeve." fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+</div>
+
+<section class="dark pad-top-0" style="padding-top:clamp(40px,6vw,56px)">
+  <div class="wrap stack">
+    <h1 class="display d-lg">Some things can<br>only be given.</h1>
+    <p class="lede">Twelve little salt artifacts. Twelve moments of renewal. One more to give away.</p>
+  </div>
+</section>
+
+<!-- ============ 02 · A doll went looking for the ocean. ============ -->
+<section class="light">
+  <div class="wrap">
+    <div class="split split--wide-img">
+      <div>
+        <p class="eyebrow">The story</p>
+        <h2 class="display d-md">A doll went<br>looking for<br>the ocean.</h2>
+        <p class="lyric" style="font-size:clamp(24px,4vw,30px);color:var(--stone);margin-top:.28em">It found itself.</p>
+        <hr class="rule">
+        <div class="body">
+          <p>The 19th-century Indian mystic Sri Ramakrishna (1836&ndash;1886) told of a little doll made of salt that set out to measure the depth of the ocean.</p>
+          <p>As it entered the water, its form began to dissolve. Before it could return with an answer, it had become one with the sea.</p>
+          <p>The seeker and the sought were never truly separate. What it had journeyed to discover was already part of what it was.</p>
+        </div>
+        <p class="display d-sm" style="margin-top:clamp(28px,4.4vw,38px)">You are the door.</p>
+        <p class="note" style="margin-top:clamp(16px,2.4vw,20px)">Inspired by Sri Ramakrishna&rsquo;s salt doll parable,<br>The Gospel of Ramakrishna, Chapter 4.</p>
+      </div>
+      <picture>
+        <source type="image/webp" srcset="/img/ocean-doll-700.webp 700w, /img/ocean-doll-1000.webp 1000w, /img/ocean-doll-1122.webp 1122w" sizes="(min-width:860px) 52vw, 100vw">
+        <img src="/img/ocean-doll-1000.jpg" width="1122" height="1402" alt="A salt doll standing at the shoreline at sunset as a wave reaches its feet." loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · No two moments. No two yous. ============ -->
+<section class="dark pad-bot-0">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--accent">The artifacts</p>
+    <h2 class="display d-lg">No two moments.<br>No two yous.</h2>
+  </div>
+</section>
+
+<div class="dark band-wrap">
+  <div class="band band--tokens">
+    <picture>
+      <source type="image/webp" srcset="/img/four-dolls-640.webp 640w, /img/four-dolls-900.webp 900w, /img/four-dolls-1280.webp 1280w" sizes="100vw">
+      <img src="/img/four-dolls-1280.jpg" width="1448" height="459" alt="A row of pressed salt tokens on dark slate, each carrying a different human glyph." loading="lazy" decoding="async">
+    </picture>
+  </div>
+</div>
+
+<section class="dark pad-top-0">
+  <div class="wrap">
+    <p class="lede" style="font-size:clamp(17px,2.5vw,20px)">Crystalline salt, pressed into small, imperfect circles. Each carries a distinct human glyph &ndash; timeless, unfamiliar, almost otherworldly.</p>
+    <hr class="rule">
+
+    <div class="spec">
+      <div class="spec-fig">
+        <!-- 30 mm token, drawn to the brochure's own geometry (2.835 pt per mm) -->
+        <svg class="spec-token" viewBox="0 0 30 30" role="img" aria-label="A salt doll token, 30 millimetres across, carrying a human glyph.">
+          <circle cx="15" cy="15" r="15" fill="#E5D7C3"/>
+          <g fill="none" stroke="#22211F" stroke-width="1.164" stroke-linecap="round">
+            <circle cx="15" cy="10.41" r="4.06"/>
+            <path d="M15 14.65V19.58"/>
+            <path d="M9.71 16.06H20.29"/>
+            <path d="M15 19.58 11.82 23.82"/>
+            <path d="M15 19.58 18.18 23.82"/>
+          </g>
+        </svg>
+        <span class="spec-dim">30 mm</span>
+      </div>
+
+      <div class="spec-edge">
+        <svg viewBox="0 0 30 6" role="img" aria-label="The token seen edge on, 6 millimetres thick.">
+          <rect x="0" y="0" width="30" height="6" rx="3" fill="#E5D7C3"/>
+        </svg>
+        <span class="spec-cap">6 mm</span>
+      </div>
+
+      <div>
+        <h3 class="display d-sm" style="font-size:clamp(20px,2.8vw,22px)">Small by design.</h3>
+        <p class="body" style="margin-top:.6em;color:var(--cream);font-size:clamp(15px,2vw,16px)">About the size of a half dollar.<br>Designed to carry with you<br>until your moment arrives.</p>
+      </div>
+    </div>
+
+    <hr class="rule">
+    <p class="lyric" style="font-size:clamp(19px,3vw,22px);color:var(--cream)">Different forms. Same essence.</p>
+  </div>
+</section>
+
+<!-- ============ 04 · A little box. A whole year. ============ -->
+<section class="light pad-bot-0">
+  <div class="wrap">
+    <p class="eyebrow">Inside the box</p>
+    <h2 class="display d-md">A little box.<br>A whole year.</h2>
+  </div>
+</section>
+
+<div class="light band-wrap">
+  <div class="band band--booklet">
+    <picture>
+      <source type="image/webp" srcset="/img/booklet-640.webp 640w, /img/booklet-900.webp 900w, /img/booklet-1280.webp 1280w" sizes="100vw">
+      <img src="/img/booklet-1280.jpg" width="1448" height="459" alt="The illustrated booklet lying open beside the closed box, showing the parable and the ceremony." loading="lazy" decoding="async">
+    </picture>
+  </div>
+</div>
+
+<section class="light pad-top-0">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>12 salt dolls</h3>
+        <p>A distinct glyph for every month of renewal.</p>
+      </div>
+      <div>
+        <h3>The story &amp; ritual</h3>
+        <p>An illustrated guide to the parable, your ceremony and mantra.</p>
+      </div>
+      <div>
+        <h3>The Thirteenth</h3>
+        <p>One extra doll in its own gift sleeve, ready to pass on.</p>
+      </div>
+    </div>
+    <hr class="rule">
+    <p class="note">A compact, gift-ready box. Approx. 6 &times; 5 inches.</p>
+  </div>
+</section>
+
+<!-- ============ 05 · A small ceremony. A new chapter. ============ -->
+<section class="light pad-bot-0">
+  <div class="wrap stack">
+    <div>
+      <p class="eyebrow">The monthly ritual</p>
+      <h2 class="display d-md">A small ceremony.<br>A new chapter.</h2>
+    </div>
+    <p class="lede">On the first day of each month, choose the doll that speaks to you. Find a quiet place beside wild water. Hold it for a moment.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:clamp(36px,5.4vw,52px)">
+    <div class="split">
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Look back.</h3><p>What am I ready to leave behind?</p></li>
+        <li><span class="n">02</span><h3>Carry forward.</h3><p>What matters enough to carry with me?</p></li>
+        <li><span class="n">03</span><h3>Open up.</h3><p>What am I open to experiencing next?</p></li>
+      </ol>
+      <picture>
+        <source type="image/webp" srcset="/img/hand-shore-560.webp 560w, /img/hand-shore-800.webp 800w, /img/hand-shore-1122.webp 1122w" sizes="(min-width:860px) 50vw, 100vw">
+        <img src="/img/hand-shore-800.jpg" width="1122" height="1402" alt="A hand holding a single salt token above the shallows at the water's edge." loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="dark" style="padding-block:clamp(40px,6vw,58px)">
+  <div class="wrap stack">
+    <div>
+      <h3 class="display d-sm" style="font-family:var(--text);font-size:clamp(18px,2.6vw,20px);letter-spacing:-.012em">Let the form go.</h3>
+      <p class="body" style="margin-top:.7em;color:var(--cream)">Let the doll dissolve in water. Watch its shape disappear. Pause. Breathe. The salt remains; only its form has changed.</p>
+    </div>
+    <p class="lyric" style="font-size:clamp(17px,2.5vw,19px);color:var(--bone)">I honor what was. I embrace what is.<br>I welcome what will be.</p>
+  </div>
+</section>
+
+<section class="light" style="padding-block:clamp(24px,3.4vw,30px)">
+  <div class="wrap">
+    <p class="note">Ocean release: pure salt only, where permitted. Beside rivers, lakes or streams, use a bowl and take the brine home.</p>
+  </div>
+</section>
+
+<!-- ============ 06 · The Thirteenth. ============ -->
+<section class="dark">
+  <div class="wrap">
+    <div class="split split--wide-img">
+      <div>
+        <p class="eyebrow eyebrow--accent">The gift that continues</p>
+        <h2 class="display d-lg">The<br>Thirteenth.</h2>
+        <hr class="rule">
+        <p style="font-weight:700;font-size:clamp(18px,2.7vw,20px);line-height:1.3;color:var(--bone);margin:0">Twelve for you.<br>One for someone else.</p>
+        <div class="body" style="margin-top:clamp(20px,3vw,26px);color:var(--cream)">
+          <p>Every collection includes one more doll, tucked into its own little gift sleeve with a story to share.</p>
+          <p>When someone comes to mind, give them The Thirteenth. Invite them to take a moment of their own.</p>
+          <p>No obligation. No expectation. Just one small act of human connection.</p>
+        </div>
+        <p class="lyric" style="font-size:clamp(26px,4.4vw,32px);color:var(--orange);margin-top:clamp(28px,4.2vw,36px)">Pass it on.</p>
+      </div>
+      <picture>
+        <source type="image/webp" srcset="/img/thirteenth-560.webp 560w, /img/thirteenth-800.webp 800w, /img/thirteenth-1122.webp 1122w" sizes="(min-width:860px) 52vw, 100vw">
+        <img src="/img/thirteenth-800.jpg" width="1122" height="1402" alt="One hand passing The Thirteenth in its orange sleeve to another, beside a small folded card." loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · Made to disappear. Meant to be given. ============ -->
+<section class="amber pad-bot-0">
+  <div class="wrap">
+    <p class="logo" style="margin-bottom:clamp(26px,4vw,38px)">salt dolls<span class="dot">.</span></p>
+    <p class="eyebrow">The gift-only collection</p>
+    <h2 class="display d-xl">Made to<br>disappear.<br>Meant to<br>be given.</h2>
+    <hr class="rule">
+    <p style="font-size:clamp(19px,3vw,22px);line-height:1.38;margin:0">A year of intentional moments for someone whose journey matters to you.</p>
+    <p style="font-size:clamp(15px,2.1vw,16px);line-height:1.5;margin:clamp(18px,2.6vw,24px) 0 0">Available only as a gift. For a birthday, a new chapter, or simply because you thought of them.</p>
+  </div>
+</section>
+
+<section class="amber" style="padding-block:clamp(34px,5vw,46px)">
+  <div class="wrap">
+    <form class="signup" id="signup" method="POST" action="" novalidate>
+      <label for="email" style="display:block;font-weight:700;font-size:clamp(16px,2.3vw,18px);margin-bottom:12px">Be the first to know when Salt Dolls is ready to give.</label>
+      <div class="signup-row">
+        <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="signup-msg">
+        <button type="submit" id="signup-btn">Notify me</button>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <p class="signup-msg" id="signup-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="amber sitefoot">
+  <div class="wrap">
+    <p class="wordmark">saltdolls.com</p>
+    <p class="note">Not for consumption. Keep away from children and pets.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------------------------------------------------------------
+     Paste your form endpoint between the quotes and the signup goes
+     live. Works with Formspree, Buttondown, ConvertKit, Mailchimp —
+     anything that accepts a POST with an "email" field.
+     Example: "https://formspree.io/f/xdkoabcd"
+     --------------------------------------------------------------- */
+  var ENDPOINT = "";
+
+  var form = document.getElementById('signup');
+  var btn  = document.getElementById('signup-btn');
+  var msg  = document.getElementById('signup-msg');
+  var mail = document.getElementById('email');
+  if(!form) return;
+
+  if(ENDPOINT) form.setAttribute('action', ENDPOINT);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.textContent = '';
+
+    if(!mail.value || !mail.checkValidity()){
+      msg.textContent = 'That email address does not look right. Mind checking it?';
+      mail.focus();
+      return;
+    }
+    if(!ENDPOINT){
+      msg.textContent = 'The signup is not connected yet. Add your form endpoint in index.html.';
+      return;
+    }
+
+    btn.disabled = true;
+    var was = btn.textContent;
+    btn.textContent = 'Sending\u2026';
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    }).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      form.querySelector('.signup-row').style.display = 'none';
+      msg.textContent = 'Thank you. We will let you know.';
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = was;
+      msg.textContent = 'That did not go through. Please try again in a moment.';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
