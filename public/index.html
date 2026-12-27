@@ -243,6 +243,14 @@ section.amber+section.amber:not(.pad-top-0){padding-top:var(--sp-2)}
 
 /* ---- the size specification, rebuilt to true 30:6 proportion ---- */
 .spec{display:grid;gap:var(--sp-4);align-items:center}
+/* Below 760px the two measured views sit side by side, because they are
+   two views of ONE object. Stacked with equal gaps they read as three
+   unrelated things, and the circle filled 96px of a 346px column with
+   the rest of it dead. The commentary drops underneath, spanning both. */
+@media (max-width:759px){
+  .spec{grid-template-columns:auto 1fr;column-gap:var(--sp-3);row-gap:var(--sp-4);align-items:center}
+  .spec>:nth-child(3){grid-column:1 / -1}
+}
 @media (min-width:760px){.spec{grid-template-columns:auto auto 1fr}.spec>*{min-width:0}}
 .spec-fig{width:max-content}
 .spec-token{width:clamp(96px,15vw,122px);display:block}
