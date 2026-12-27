@@ -1,4 +1,9 @@
 {
+  // Pinned to Toby@brandcapsule.io's Account, which is where saltdolls.com is
+  // attached. Without this, wrangler asks which of the two accounts on this
+  // login to use, and a wrong answer uploads the site to an account with no
+  // domain on it, where it serves nowhere ("No targets deployed").
+  "account_id": "2e429a2c5fda8305040785a92467a547",
   "name": "saltdolls-site",
   "compatibility_date": "2026-12-26",
   "workers_dev": false,
