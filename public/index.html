@@ -176,6 +176,15 @@ h2,h3{margin:0}
    stranded word. */
 p,li{text-wrap:pretty}
 .lede{font-size:clamp(17px,2.3vw,19px);line-height:1.5;margin:0;max-width:60ch}
+/* The gift rule, stated plainly. The headline is poetry and a stranger can
+   read it as a sentiment about life rather than a rule about this product;
+   this is the flat sentence underneath it. Reused at The Thirteenth for the
+   half of the loop the page never said: that it ARRIVES as a gift as well
+   as leaving as one. No text-wrap:balance here, because the hero sets its
+   own break; the narrow column at The Thirteenth asks for balance instead
+   and sets it there. */
+.given{font-weight:700;font-size:clamp(18px,2.6vw,21px);line-height:1.32;
+  color:var(--bone);margin:var(--sp-2) 0 0;max-width:42ch}
 .body p{margin:0 0 1.15em}
 .body p:last-child{margin-bottom:0}
 .dark .body,.dark .lede{color:var(--cream)}
@@ -299,7 +308,7 @@ a{color:inherit}
 <section class="dark pad-bot-0" style="padding-top:var(--sp-4)">
   <header class="wrap" style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap">
     <p class="logo">salt dolls<span class="dot">.</span></p>
-    <p class="eyebrow" style="margin:0">A year of renewal</p>
+    <p class="eyebrow" style="margin:0">The gift-only collection</p>
   </header>
 </section>
 
@@ -315,7 +324,8 @@ a{color:inherit}
 <section class="dark pad-top-0" style="padding-top:var(--sp-5)">
   <div class="wrap stack">
     <h1 class="display d-lg">Some things can<br>only be given.</h1>
-    <p class="lede">Twelve little salt artifacts. Twelve moments of renewal. One more to give away.</p>
+    <p class="given">You cannot buy this for yourself.<br>Someone has to give it to you.</p>
+    <p class="lede" style="color:var(--warm)">Twelve little salt artifacts. Twelve moments of renewal. One more to give away.</p>
   </div>
 </section>
 
@@ -494,6 +504,7 @@ a{color:inherit}
       <div>
         <p class="eyebrow eyebrow--accent">The gift that continues</p>
         <h2 class="display d-lg">The<br>Thirteenth.</h2>
+        <p class="given" style="margin-top:var(--sp-2);text-wrap:balance">It reached you because someone chose you. It ends when you choose someone else.</p>
         <hr class="rule">
         <p style="font-weight:700;font-size:clamp(18px,2.7vw,20px);line-height:1.3;color:var(--bone);margin:0">Twelve for you.<br>One for someone else.</p>
         <div class="body" style="margin-top:var(--sp-2);color:var(--cream)">
