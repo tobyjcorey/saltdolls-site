@@ -45,6 +45,17 @@
    Type:  Jost 700 (display) · DM Sans 400/700 (text) · Playfair Display italic (lyric)
    ============================================================ */
 :root{
+  /* Spacing scale. This page used 24 one-off values, several only 2px
+     apart, which is why the rhythm read as janky: nothing repeated, so the
+     eye found no system. Every gap now snaps to one of seven steps. */
+  --sp-1:clamp(14px,2.2vw,20px);
+  --sp-2:clamp(20px,3.2vw,30px);
+  --sp-3:clamp(26px,4.2vw,38px);
+  --sp-4:clamp(32px,5vw,48px);
+  --sp-5:clamp(40px,6vw,56px);
+  --sp-6:clamp(46px,7vw,76px);
+  --sp-7:clamp(56px,9vw,96px);
+
   --ink:#22211F;        /* near-black ground and ink */
   --bone:#FBF8F0;       /* headline on dark */
   --cream:#F2EEE5;      /* light ground, body on dark */
@@ -104,7 +115,7 @@ img{max-width:100%;height:auto;display:block}
   font-family:var(--text);font-weight:700;
   font-size:clamp(10px,1.5vw,10.5px);
   letter-spacing:.13em;text-transform:uppercase;
-  margin:0 0 clamp(14px,2.4vw,22px);
+  margin:0 0 var(--sp-1);
 }
 .dark .eyebrow{color:var(--warm)}
 .light .eyebrow{color:var(--stone)}
@@ -130,7 +141,12 @@ h2,h3{margin:0}
   line-height:1.22;margin:0;letter-spacing:-.005em;
 }
 
-.lede{font-size:clamp(17px,2.3vw,19px);line-height:1.5;margin:0}
+/* Running text holds a readable measure and no orphaned last line. The
+   brochure reads at 60-75 characters a line; a 992px container at this
+   type size was running to 119, and four paragraphs ended on one
+   stranded word. */
+p,li{text-wrap:pretty}
+.lede{font-size:clamp(17px,2.3vw,19px);line-height:1.5;margin:0;max-width:60ch}
 .body p{margin:0 0 1.15em}
 .body p:last-child{margin-bottom:0}
 .dark .body,.dark .lede{color:var(--cream)}
@@ -140,7 +156,7 @@ h2,h3{margin:0}
 .light .note{color:var(--stone)}
 .amber .note{color:var(--ink)}
 
-.rule{border:0;border-top:1px solid;margin:clamp(26px,4.4vw,40px) 0}
+.rule{border:0;border-top:1px solid;margin:var(--sp-3) 0}
 .dark .rule{border-color:rgba(251,248,240,.22)}
 .light .rule{border-color:rgba(34,33,31,.18)}
 .amber .rule{border-color:rgba(34,33,31,.4)}
@@ -155,11 +171,11 @@ h2,h3{margin:0}
 .band--booklet img{aspect-ratio:1448/738;object-position:center top}
 /* the ground owns the spacing around a band, so no child margin can
    escape the coloured wrapper and show the body underneath */
-.band-wrap{padding-block:clamp(34px,5vw,48px)}
-.band-wrap--hero{padding-block:clamp(26px,4vw,38px) 0}
+.band-wrap{padding-block:var(--sp-4)}
+.band-wrap--hero{padding-block:var(--sp-3) 0}
 
 /* ---- section rhythm ---- */
-section{padding-block:clamp(56px,9vw,96px)}
+section{padding-block:var(--sp-7)}
 /* Two sections that share a ground must not stack both their paddings:
    192px between the box note and THE MONTHLY RITUAL read as a hole, because
    with no change of background there is nothing else marking the break.
@@ -168,36 +184,36 @@ section{padding-block:clamp(56px,9vw,96px)}
    so sections that deliberately sit flush under an image stay flush. */
 section.light+section.light:not(.pad-top-0),
 section.dark+section.dark:not(.pad-top-0),
-section.amber+section.amber:not(.pad-top-0){padding-top:clamp(18px,3vw,32px)}
+section.amber+section.amber:not(.pad-top-0){padding-top:var(--sp-2)}
 .pad-top-0{padding-top:0}
 .pad-bot-0{padding-bottom:0}
-.stack>*+*{margin-top:clamp(20px,3.2vw,30px)}
+.stack>*+*{margin-top:var(--sp-2)}
 
 /* ---- split: copy beside a tall photograph ---- */
-.split{display:grid;gap:clamp(32px,5vw,56px);align-items:start}
+.split{display:grid;gap:var(--sp-5);align-items:start}
 @media (min-width:860px){
-  .split{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,72px)}
+  .split{grid-template-columns:1fr 1fr;gap:var(--sp-6)}
   .split--wide-img{grid-template-columns:.92fr 1.08fr}
   .split>*{min-width:0}
 }
 .split img{width:100%;border-radius:2px}
 
 /* ---- inside the box: three columns ---- */
-.cols{display:grid;gap:clamp(26px,3.6vw,34px)}
+.cols{display:grid;gap:var(--sp-3)}
 @media (min-width:720px){.cols{grid-template-columns:repeat(3,1fr)}.cols>*{min-width:0}}
 .cols h3{font-family:var(--text);font-weight:700;font-size:clamp(17px,2.2vw,18px);letter-spacing:-.012em;margin:0 0 .45em;color:var(--ink)}
 .cols p{margin:0;color:var(--stone);font-size:clamp(14px,1.9vw,15px);line-height:1.5}
 
 /* ---- the three ritual steps ---- */
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(14px,2.2vw,20px)}
-.steps li+li{margin-top:clamp(30px,5.5vw,76px)}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:0 var(--sp-1)}
+.steps li+li{margin-top:var(--sp-6)}
 .steps .n{font-weight:700;font-size:clamp(12px,1.7vw,13px);color:var(--burnt);letter-spacing:.04em;padding-top:.32em;font-variant-numeric:tabular-nums}
 .steps h3{font-family:var(--text);font-weight:700;font-size:clamp(17px,2.3vw,19px);letter-spacing:-.012em;color:var(--ink);margin:0}
 .steps p{grid-column:2;margin:.3em 0 0;color:var(--stone);font-size:clamp(14px,1.9vw,15px)}
 
 /* ---- the size specification, rebuilt to true 30:6 proportion ---- */
-.spec{display:grid;gap:clamp(30px,4.6vw,46px);align-items:center}
+.spec{display:grid;gap:var(--sp-4);align-items:center}
 @media (min-width:760px){.spec{grid-template-columns:auto auto 1fr}.spec>*{min-width:0}}
 .spec-fig{width:max-content}
 .spec-token{width:clamp(96px,15vw,122px);display:block}
@@ -222,7 +238,7 @@ section.amber+section.amber:not(.pad-top-0){padding-top:clamp(18px,3vw,32px)}
   font-family:var(--text);font-weight:700;font-size:clamp(16px,2.2vw,18px);
   color:var(--bone);background:var(--ink);
   border:1px solid var(--ink);border-radius:2px;
-  padding:16px clamp(22px,4vw,38px);
+  padding:16px var(--sp-3);
   transition:opacity .18s ease;
 }
 .signup button:hover{opacity:.86}
@@ -232,7 +248,7 @@ section.amber+section.amber:not(.pad-top-0){padding-top:clamp(18px,3vw,32px)}
 .signup-msg:empty{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-.sitefoot{padding-block:clamp(30px,4.6vw,38px) clamp(40px,6vw,56px)}
+.sitefoot{padding-block:var(--sp-3) var(--sp-5)}
 .wordmark{font-weight:700;font-size:clamp(18px,2.6vw,19px);letter-spacing:-.012em;color:var(--ink);margin:0 0 14px}
 
 a{color:inherit}
@@ -243,7 +259,7 @@ a{color:inherit}
 <body>
 
 <!-- ============ 01 · Some things can only be given. ============ -->
-<section class="dark pad-bot-0" style="padding-top:clamp(30px,4.6vw,44px)">
+<section class="dark pad-bot-0" style="padding-top:var(--sp-4)">
   <header class="wrap" style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap">
     <p class="logo">salt dolls<span class="dot">.</span></p>
     <p class="eyebrow" style="margin:0">A year of renewal</p>
@@ -259,7 +275,7 @@ a{color:inherit}
   </div>
 </div>
 
-<section class="dark pad-top-0" style="padding-top:clamp(40px,6vw,56px)">
+<section class="dark pad-top-0" style="padding-top:var(--sp-5)">
   <div class="wrap stack">
     <h1 class="display d-lg">Some things can<br>only be given.</h1>
     <p class="lede">Twelve little salt artifacts. Twelve moments of renewal. One more to give away.</p>
@@ -280,8 +296,8 @@ a{color:inherit}
           <p>As it entered the water, its form began to dissolve. Before it could return with an answer, it had become one with the sea.</p>
           <p>The seeker and the sought were never truly separate. What it had journeyed to discover was already part of what it was.</p>
         </div>
-        <p class="display d-sm" style="margin-top:clamp(28px,4.4vw,38px)">You are the door.</p>
-        <p class="note" style="margin-top:clamp(16px,2.4vw,20px)">Inspired by Sri Ramakrishna&rsquo;s salt doll parable,<br>The Gospel of Ramakrishna, Chapter 4.</p>
+        <p class="display d-sm" style="margin-top:var(--sp-3)">You are the door.</p>
+        <p class="note" style="margin-top:var(--sp-1)">Inspired by Sri Ramakrishna&rsquo;s salt doll parable,<br>The Gospel of Ramakrishna, Chapter 4.</p>
       </div>
       <picture>
         <source type="image/webp" srcset="/img/ocean-doll-700.webp 700w, /img/ocean-doll-1000.webp 1000w, /img/ocean-doll-1122.webp 1122w" sizes="(min-width:860px) 52vw, 100vw">
@@ -409,7 +425,7 @@ a{color:inherit}
     <p class="lede">On the first day of each month, choose the doll that speaks to you. Find a quiet place beside wild water. Hold it for a moment.</p>
   </div>
 
-  <div class="wrap" style="margin-top:clamp(36px,5.4vw,52px)">
+  <div class="wrap" style="margin-top:var(--sp-5)">
     <div class="split">
       <ol class="steps">
         <li><span class="n">01</span><h3>Look back.</h3><p>What am I ready to leave behind?</p></li>
@@ -424,11 +440,11 @@ a{color:inherit}
   </div>
 </section>
 
-<section class="dark" style="padding-top:clamp(40px,6vw,58px);padding-bottom:clamp(56px,9vw,96px)">
+<section class="dark" style="padding-top:var(--sp-5);padding-bottom:var(--sp-7)">
   <div class="wrap stack">
     <div>
       <h3 class="display d-sm" style="font-family:var(--text);font-size:clamp(18px,2.6vw,20px);letter-spacing:-.012em">Let the form go.</h3>
-      <p class="body" style="margin-top:.7em;color:var(--cream)">Let the doll dissolve in water. Watch its shape disappear. Pause. Breathe. The salt remains; only its form has changed.</p>
+      <p class="body" style="margin-top:.7em;color:var(--cream);max-width:60ch">Let the doll dissolve in water. Watch its shape disappear. Pause. Breathe. The salt remains; only its form has changed.</p>
     </div>
     <p class="lyric" style="font-size:clamp(17px,2.5vw,19px);color:var(--bone)">I honor what was. I embrace what is.<br>I welcome what will be.</p>
   </div>
@@ -443,12 +459,12 @@ a{color:inherit}
         <h2 class="display d-lg">The<br>Thirteenth.</h2>
         <hr class="rule">
         <p style="font-weight:700;font-size:clamp(18px,2.7vw,20px);line-height:1.3;color:var(--bone);margin:0">Twelve for you.<br>One for someone else.</p>
-        <div class="body" style="margin-top:clamp(20px,3vw,26px);color:var(--cream)">
+        <div class="body" style="margin-top:var(--sp-2);color:var(--cream)">
           <p>Every collection includes one more doll, tucked into its own little gift sleeve with a story to share.</p>
           <p>When someone comes to mind, give them The Thirteenth. Invite them to take a moment of their own.</p>
           <p>No obligation. No expectation. Just one small act of human connection.</p>
         </div>
-        <p class="lyric" style="font-size:clamp(26px,4.4vw,32px);color:var(--orange);margin-top:clamp(28px,4.2vw,36px)">Pass it on.</p>
+        <p class="lyric" style="font-size:clamp(26px,4.4vw,32px);color:var(--orange);margin-top:var(--sp-3)">Pass it on.</p>
       </div>
       <picture>
         <source type="image/webp" srcset="/img/thirteenth-560.webp 560w, /img/thirteenth-800.webp 800w, /img/thirteenth-1122.webp 1122w" sizes="(min-width:860px) 52vw, 100vw">
@@ -461,16 +477,16 @@ a{color:inherit}
 <!-- ============ 07 · Made to disappear. Meant to be given. ============ -->
 <section class="amber pad-bot-0">
   <div class="wrap">
-    <p class="logo" style="margin-bottom:clamp(26px,4vw,38px)">salt dolls<span class="dot">.</span></p>
+    <p class="logo" style="margin-bottom:var(--sp-3)">salt dolls<span class="dot">.</span></p>
     <p class="eyebrow">The gift-only collection</p>
     <h2 class="display d-xl">Made to<br>disappear.<br>Meant to<br>be given.</h2>
     <hr class="rule">
-    <p style="font-size:clamp(19px,3vw,22px);line-height:1.38;margin:0">A year of intentional moments for someone whose journey matters to you.</p>
-    <p style="font-size:clamp(15px,2.1vw,16px);line-height:1.5;margin:clamp(18px,2.6vw,24px) 0 0">Available only as a gift. For a birthday, a new chapter, or simply because you thought of them.</p>
+    <p style="font-size:clamp(19px,3vw,22px);line-height:1.38;margin:0;max-width:60ch;text-wrap:balance">A year of intentional moments for someone whose journey matters to you.</p>
+    <p style="font-size:clamp(15px,2.1vw,16px);line-height:1.5;margin:var(--sp-2) 0 0;max-width:60ch;text-wrap:balance">Available only as a gift. For a birthday, a new chapter, or simply because you thought of them.</p>
   </div>
 </section>
 
-<section class="amber" style="padding-block:clamp(34px,5vw,46px)">
+<section class="amber" style="padding-block:var(--sp-4)">
   <div class="wrap">
     <form class="signup" id="signup" method="POST" action="" novalidate>
       <label for="email" style="display:block;font-weight:700;font-size:clamp(16px,2.3vw,18px);margin-bottom:12px">Be the first to know when Salt Dolls is ready to give.</label>
