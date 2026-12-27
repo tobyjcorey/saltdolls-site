@@ -1,0 +1,34 @@
+#!/bin/sh
+# Push and ship, in one step.
+#
+# Cloudflare Workers Builds is connected to this repo but its OAuth token to
+# GitHub has lapsed, so a push alone does NOT deploy. Running the two commands
+# separately means that the day the second one is forgotten, saltdolls.com
+# silently lags the repo with nothing reporting it. That already happened
+# twice while this site was being built.
+#
+#   ./deploy            push, then deploy
+#   ./deploy -m "..."   commit everything tracked first, then push and deploy
+set -e
+
+cd "$(dirname "$0")"
+
+if [ "$1" = "-m" ]; then
+  [ -n "$2" ] || { echo "deploy: -m needs a commit message" >&2; exit 1; }
+  git add -u
+  git commit -m "$2"
+fi
+
+echo "==> pushing"
+git push
+
+echo "==> deploying"
+npx wrangler deploy
+
+echo
+echo "==> live check"
+sleep 3
+curl -sS -o /dev/null -w "saltdolls.com        %{http_code}\n" "https://saltdolls.com/?cb=$(date +%s)"
+curl -sS -o /dev/null -w "www -> %{redirect_url} (%{http_code})\n" "https://www.saltdolls.com/"
+curl -sS -o /dev/null -w "robots.txt           %{http_code}\n" "https://saltdolls.com/robots.txt"
+curl -sS -o /dev/null -w "sitemap.xml          %{http_code}\n" "https://saltdolls.com/sitemap.xml"
