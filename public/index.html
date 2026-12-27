@@ -191,11 +191,11 @@ section{padding-block:clamp(56px,9vw,96px)}
 .spec{display:grid;gap:clamp(30px,4.6vw,46px);align-items:center}
 @media (min-width:760px){.spec{grid-template-columns:auto auto 1fr}.spec>*{min-width:0}}
 .spec-fig{width:max-content}
-.spec-token{width:clamp(96px,15vw,122px)}
-.spec-edge{display:flex;align-items:center;gap:14px}
-.spec-edge svg{width:clamp(104px,16vw,130px);height:auto;flex:none}
+.spec-token{width:clamp(96px,15vw,122px);display:block}
+.spec-edge{display:flex;align-items:center;gap:9px}
+.spec-edge svg{width:clamp(110px,17.2vw,140px);height:auto;flex:none}
 .spec-cap{font-weight:700;font-size:clamp(14px,1.9vw,15px);color:var(--cream);white-space:nowrap}
-.spec-dim{display:block;text-align:center;font-weight:700;font-size:clamp(14px,1.9vw,15px);color:var(--cream);margin-top:10px}
+.spec-dim{display:block;text-align:center;font-weight:700;font-size:clamp(14px,1.9vw,15px);color:var(--cream);margin-top:5px}
 
 /* ---- the closing signup, in the CTA bar of the final page ---- */
 .signup{margin:0}
@@ -306,23 +306,37 @@ a{color:inherit}
 
     <div class="spec">
       <div class="spec-fig">
-        <!-- 30 mm token, drawn to the brochure's own geometry (2.835 pt per mm) -->
-        <svg class="spec-token" viewBox="0 0 30 30" role="img" aria-label="A salt doll token, 30 millimetres across, carrying a human glyph.">
+        <!-- 30 mm token. Every coordinate is the brochure's own, at 2.835 pt per mm:
+             circle 85.04 pt across, glyph stroked 3.3 pt in #958778, dimension rule
+             7.5 pt below the circle with 8 pt tick caps, stroked 0.8 pt in #A7A093. -->
+        <svg class="spec-token" viewBox="-0.2 0 30.4 34.4" role="img" aria-label="A salt doll token, 30 millimetres across, carrying a human glyph.">
           <circle cx="15" cy="15" r="15" fill="#E5D7C3"/>
-          <g fill="none" stroke="#22211F" stroke-width="1.164" stroke-linecap="round">
+          <g fill="none" stroke="#958778" stroke-width="1.164" stroke-linecap="round">
             <circle cx="15" cy="10.41" r="4.06"/>
             <path d="M15 14.65V19.58"/>
             <path d="M9.71 16.06H20.29"/>
             <path d="M15 19.58 11.82 23.82"/>
             <path d="M15 19.58 18.18 23.82"/>
           </g>
+          <g fill="none" stroke="#A7A093" stroke-width=".282">
+            <path d="M0 32.64H30"/>
+            <path d="M0 31.23V34.05"/>
+            <path d="M30 31.23V34.05"/>
+          </g>
         </svg>
         <span class="spec-dim">30 mm</span>
       </div>
 
       <div class="spec-edge">
-        <svg viewBox="0 0 30 6" role="img" aria-label="The token seen edge on, 6 millimetres thick.">
-          <rect x="0" y="0" width="30" height="6" rx="3" fill="#E5D7C3"/>
+        <!-- 6 mm edge. Bar 85.04 x 17.01 pt, 4 pt corner radius; dimension rule
+             9 pt clear of the bar with 8 pt tick caps, same 0.8 pt #A7A093. -->
+        <svg viewBox="0 -0.2 34.9 6.4" role="img" aria-label="The token seen edge on, 6 millimetres thick.">
+          <rect x="0" y="0" width="30" height="6" rx="1.41" fill="#E5D7C3"/>
+          <g fill="none" stroke="#A7A093" stroke-width=".282">
+            <path d="M33.17 0V6"/>
+            <path d="M31.76 0H34.58"/>
+            <path d="M31.76 6H34.58"/>
+          </g>
         </svg>
         <span class="spec-cap">6 mm</span>
       </div>
