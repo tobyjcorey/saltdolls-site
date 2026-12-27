@@ -160,12 +160,21 @@ h2,h3{margin:0}
 
 /* ---- section rhythm ---- */
 section{padding-block:clamp(56px,9vw,96px)}
+/* Two sections that share a ground must not stack both their paddings:
+   192px between the box note and THE MONTHLY RITUAL read as a hole, because
+   with no change of background there is nothing else marking the break.
+   A change of ground separates by itself and keeps the full gap. Scoped to
+   section-to-section so the photo bands are untouched, and :not(.pad-top-0)
+   so sections that deliberately sit flush under an image stay flush. */
+section.light+section.light:not(.pad-top-0),
+section.dark+section.dark:not(.pad-top-0),
+section.amber+section.amber:not(.pad-top-0){padding-top:clamp(18px,3vw,32px)}
 .pad-top-0{padding-top:0}
 .pad-bot-0{padding-bottom:0}
 .stack>*+*{margin-top:clamp(20px,3.2vw,30px)}
 
 /* ---- split: copy beside a tall photograph ---- */
-.split{display:grid;gap:clamp(32px,5vw,56px);align-items:center}
+.split{display:grid;gap:clamp(32px,5vw,56px);align-items:start}
 @media (min-width:860px){
   .split{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,72px)}
   .split--wide-img{grid-template-columns:.92fr 1.08fr}
@@ -182,7 +191,7 @@ section{padding-block:clamp(56px,9vw,96px)}
 /* ---- the three ritual steps ---- */
 .steps{list-style:none;margin:0;padding:0}
 .steps li{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(14px,2.2vw,20px)}
-.steps li+li{margin-top:clamp(26px,3.8vw,34px)}
+.steps li+li{margin-top:clamp(30px,5.5vw,76px)}
 .steps .n{font-weight:700;font-size:clamp(12px,1.7vw,13px);color:var(--burnt);letter-spacing:.04em;padding-top:.32em;font-variant-numeric:tabular-nums}
 .steps h3{font-family:var(--text);font-weight:700;font-size:clamp(17px,2.3vw,19px);letter-spacing:-.012em;color:var(--ink);margin:0}
 .steps p{grid-column:2;margin:.3em 0 0;color:var(--stone);font-size:clamp(14px,1.9vw,15px)}
@@ -415,7 +424,7 @@ a{color:inherit}
   </div>
 </section>
 
-<section class="dark" style="padding-block:clamp(40px,6vw,58px)">
+<section class="dark" style="padding-top:clamp(40px,6vw,58px);padding-bottom:clamp(56px,9vw,96px)">
   <div class="wrap stack">
     <div>
       <h3 class="display d-sm" style="font-family:var(--text);font-size:clamp(18px,2.6vw,20px);letter-spacing:-.012em">Let the form go.</h3>
