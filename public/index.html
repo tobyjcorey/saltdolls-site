@@ -6,18 +6,23 @@
 <title>Salt Dolls — A year of renewal</title>
 <meta name="description" content="Twelve little salt artifacts. Twelve moments of renewal. One more to give away. A gift-only collection inspired by Sri Ramakrishna's salt doll parable.">
 <link rel="canonical" href="https://saltdolls.com/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Salt Dolls">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://saltdolls.com/">
 <meta property="og:title" content="Salt Dolls — A year of renewal">
 <meta property="og:description" content="Twelve little salt artifacts. Twelve moments of renewal. One more to give away.">
 <meta property="og:image" content="https://saltdolls.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open box of twelve pressed salt tokens beside the illustrated booklet and The Thirteenth in its orange gift sleeve.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Salt Dolls — A year of renewal">
 <meta name="twitter:description" content="Twelve little salt artifacts. Twelve moments of renewal. One more to give away.">
 <meta name="twitter:image" content="https://saltdolls.com/og.jpg">
+<meta name="twitter:image:alt" content="An open box of twelve pressed salt tokens beside the illustrated booklet and The Thirteenth in its orange gift sleeve.">
 <meta name="theme-color" content="#22211F">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -30,12 +35,36 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Salt Dolls",
-  "description": "Twelve little salt artifacts. Twelve moments of renewal. One more to give away. A gift-only collection of crystalline salt tokens, each carrying a distinct human glyph.",
-  "brand": { "@type": "Brand", "name": "Salt Dolls" },
-  "url": "https://saltdolls.com/",
-  "image": "https://saltdolls.com/og.jpg"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://saltdolls.com/#organization",
+      "name": "Salt Dolls",
+      "url": "https://saltdolls.com/",
+      "logo": "https://saltdolls.com/icon-512.png",
+      "description": "A gift-only collection of crystalline salt tokens, one for each month of the year, inspired by Sri Ramakrishna's salt doll parable."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://saltdolls.com/#website",
+      "url": "https://saltdolls.com/",
+      "name": "Salt Dolls",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://saltdolls.com/#organization" }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://saltdolls.com/#product",
+      "name": "Salt Dolls",
+      "description": "Twelve little salt artifacts. Twelve moments of renewal. One more to give away. A gift-only collection of crystalline salt tokens, each carrying a distinct human glyph.",
+      "brand": { "@id": "https://saltdolls.com/#organization" },
+      "url": "https://saltdolls.com/",
+      "image": "https://saltdolls.com/og.jpg",
+      "material": "Crystalline salt",
+      "size": "30 mm diameter, 6 mm thick",
+      "isFamilyFriendly": true
+    }
+  ]
 }
 </script>
 

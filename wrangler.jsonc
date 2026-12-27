@@ -6,6 +6,17 @@
   "account_id": "2e429a2c5fda8305040785a92467a547",
   "name": "saltdolls-site",
   "compatibility_date": "2026-12-26",
+
+  // The apex is the one canonical hostname. Declaring it here is what stops
+  // wrangler reporting "No targets deployed" on every deploy: with no route
+  // and no workers.dev URL it saw nothing to deploy to, even though the
+  // domain attached in the dashboard was serving the new version anyway.
+  // www is NOT a second route. It is a 301 redirect rule to the apex, so
+  // there is only ever one crawlable copy of this site.
+  "routes": [
+    { "pattern": "saltdolls.com", "custom_domain": true }
+  ],
+
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
